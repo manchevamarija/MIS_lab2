@@ -1,17 +1,18 @@
-# meal_recipes
+# Рецепти
 
-A new Flutter project.
+Flutter апликација за лаб 2 – МИС.
 
-## Getting Started
+Студент: Марија Манчева, 231286
 
-This project is a starting point for a Flutter application.
+## Снимки од екранот
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+<p>
+  <img src="screenshots/categories.png" width="220">
+  <img src="screenshots/category_search.png" width="220">
+  <img src="screenshots/meals.png" width="220">
+</p>
+<p>
+  <img src="screenshots/meal_search.png" width="220">
+  <img src="screenshots/details.png" width="220">
+  <img src="screenshots/random.png" width="220">
+</p>
