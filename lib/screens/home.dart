@@ -40,6 +40,12 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _openRandomMeal() async {
+    final meal = await _apiService.getRandomMeal();
+    if (!mounted) return;
+    Navigator.pushNamed(context, '/details', arguments: meal.id);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,6 +55,13 @@ class _HomeScreenState extends State<HomeScreen> {
         centerTitle: true,
         backgroundColor: const Color(0xFF1B2A41),
         foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shuffle),
+            tooltip: 'Случаен рецепт',
+            onPressed: _openRandomMeal,
+          ),
+        ],
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
