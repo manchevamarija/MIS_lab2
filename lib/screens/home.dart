@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/category.dart';
 import '../services/api_service.dart';
+import '../widgets/category_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -12,6 +13,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final ApiService _apiService = ApiService();
   List<Category> _categories = [];
+  List<Category> _filteredCategories = [];
   bool _isLoading = true;
 
   @override
@@ -24,7 +26,17 @@ class _HomeScreenState extends State<HomeScreen> {
     final categories = await _apiService.getCategories();
     setState(() {
       _categories = categories;
+      _filteredCategories = categories;
       _isLoading = false;
+    });
+  }
+
+  void _searchCategories(String query) {
+    setState(() {
+      _filteredCategories = _categories
+          .where((category) =>
+          category.name.toLowerCase().contains(query.toLowerCase()))
+          .toList();
     });
   }
 
@@ -40,12 +52,33 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
-          : ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        itemCount: _categories.length,
-        itemBuilder: (context, index) {
-          return ListTile(title: Text(_categories[index].name));
-        },
+          : Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
+            child: TextField(
+              onChanged: _searchCategories,
+              decoration: InputDecoration(
+                hintText: 'Пребарај категорија',
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              itemCount: _filteredCategories.length,
+              itemBuilder: (context, index) {
+                return CategoryCard(category: _filteredCategories[index]);
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
