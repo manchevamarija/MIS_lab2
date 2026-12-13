@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'screens/home.dart';
 import 'screens/meals.dart';
+import 'screens/details.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,6 +19,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/': (context) => const HomeScreen(),
         '/meals': (context) => const MealsScreen(),
+        '/details': (context) => const DetailsScreen(),
       },
     );
   }
